@@ -38,8 +38,8 @@ public class BackroomsPortalBlock extends Block {
 			if (overworld == null) {
 				return;
 			}
-			var spawnPos = overworld.getRespawnData().pos();
-			Vec3 target = new Vec3(spawnPos.getX() + 0.5, spawnPos.getY() + 1.0, spawnPos.getZ() + 0.5);
+			BlockPos spawnPos = overworld.getRespawnData().pos();
+			Vec3 target = BackroomsTeleports.findSafeTarget(overworld, spawnPos);
 			player.teleport(new TeleportTransition(overworld, target, Vec3.ZERO, 0.0F, 0.0F, TeleportTransition.PLAY_PORTAL_SOUND));
 			player.sendOverlayMessage(Component.translatable("message.penguin_backrooms.exit"));
 		} else {
@@ -47,7 +47,7 @@ public class BackroomsPortalBlock extends Block {
 			if (level0 == null) {
 				return;
 			}
-			Vec3 target = new Vec3(0.5, 2.1, 0.5);
+			Vec3 target = BackroomsTeleports.findSafeTarget(level0, new BlockPos(0, 2, 0));
 			player.teleport(new TeleportTransition(level0, target, Vec3.ZERO, 0.0F, 0.0F, TeleportTransition.PLAY_PORTAL_SOUND));
 			player.sendOverlayMessage(Component.translatable("message.penguin_backrooms.enter"));
 			level0.playSound(null, target.x, target.y, target.z,
