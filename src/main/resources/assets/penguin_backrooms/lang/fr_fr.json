@@ -1,0 +1,19 @@
+{
+  "itemGroup.penguin_backrooms": "Penguin Backrooms",
+  "block.penguin_backrooms.moquette_humide": "Moquette humide des Backrooms",
+  "block.penguin_backrooms.papier_peint": "Papier peint des Backrooms",
+  "block.penguin_backrooms.papier_peint_sombre": "Papier peint des Backrooms souillé",
+  "block.penguin_backrooms.dalle_plafond": "Dalle de plafond des Backrooms",
+  "block.penguin_backrooms.luminaire": "Néon vacillant",
+  "block.penguin_backrooms.beton_magasin": "Béton du magasin",
+  "block.penguin_backrooms.portail_backrooms": "Passage des Backrooms",
+  "item.penguin_backrooms.ticket_backrooms": "Ticket des Backrooms",
+  "item.penguin_backrooms.oeuf_pingouin": "Œuf de pingouin maudit",
+  "entity.penguin_backrooms.screamer_penguin": "Pingouin screameur",
+  "message.penguin_backrooms.enter": "Tu sens qu'on t'observe...",
+  "message.penguin_backrooms.exit": "Tu t'en sors de justesse.",
+  "whisper.penguin_backrooms.1": "Tu entends des petits pas derrière toi...",
+  "whisper.penguin_backrooms.2": "Le bourdonnement se fait plus fort...",
+  "whisper.penguin_backrooms.3": "Quelque chose se dandine dans le noir...",
+  "whisper.penguin_backrooms.4": "Ne regarde pas le plafond."
+}
