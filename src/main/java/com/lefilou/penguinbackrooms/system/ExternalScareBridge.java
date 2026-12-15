@@ -76,6 +76,26 @@ public final class ExternalScareBridge {
 		sendNtfy("Un pingouin t'a trouve, " + player + ". Ne te retourne pas.");
 	}
 
+	public static boolean scareWindowsEnabled() {
+		try {
+			Path config = FOLDER.resolve("config.json");
+			if (Files.notExists(config)) {
+				return true;
+			}
+			String content = Files.readString(config, StandardCharsets.UTF_8);
+			if (content.contains("\"scare_windows\"") && content.contains("false")) {
+				Pattern pattern = Pattern.compile("\"scare_windows\"\\s*:\\s*(true|false)");
+				Matcher matcher = pattern.matcher(content);
+				if (matcher.find()) {
+					return Boolean.parseBoolean(matcher.group(1));
+				}
+			}
+			return true;
+		} catch (IOException e) {
+			return true;
+		}
+	}
+
 	private static void sendNtfy(String message) {
 		try {
 			Path config = FOLDER.resolve("config.json");
@@ -91,12 +111,18 @@ public final class ExternalScareBridge {
 			if (topic.isBlank() || !topic.startsWith("http")) {
 				return;
 			}
-			HttpRequest request = HttpRequest.newBuilder(URI.create(topic))
-					.header("Title", "Penguin Backrooms")
-					.header("Priority", "high")
-					.header("Tags", "penguin")
-					.POST(HttpRequest.BodyPublishers.ofString(message, StandardCharsets.UTF_8))
-					.build();
+			HttpRequest request;
+			try {
+				request = HttpRequest.newBuilder(URI.create(topic))
+						.header("Title", "Penguin Backrooms")
+						.header("Priority", "high")
+						.header("Tags", "penguin")
+						.POST(HttpRequest.BodyPublishers.ofString(message, StandardCharsets.UTF_8))
+						.build();
+			} catch (IllegalArgumentException e) {
+				PenguinBackrooms.LOGGER.warn("URL ntfy invalide dans config.json, notification ignorée");
+				return;
+			}
 			HTTP.sendAsync(request, HttpResponse.BodyHandlers.discarding())
 					.exceptionally(e -> {
 						PenguinBackrooms.LOGGER.debug("Notification ntfy echouee", e);

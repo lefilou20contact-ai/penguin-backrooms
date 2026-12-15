@@ -10,7 +10,7 @@
         { "block": "minecraft:bedrock", "height": 1 },
         { "block": "penguin_backrooms:moquette_humide", "height": 1 }
       ],
-      "structure_overrides": "minecraft:"
+      "structure_overrides": []
     }
   }
 }

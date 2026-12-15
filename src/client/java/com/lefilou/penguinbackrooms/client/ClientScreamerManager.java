@@ -24,7 +24,9 @@ public final class ClientScreamerManager {
 		if (darkness != null && darkness.getAmplifier() >= 4) {
 			cooldown = COOLDOWN_TICKS;
 			ExternalScareBridge.log("SCARE_ECRAN joueur=" + player.getName().getString());
-			ExternalScareWindows.trigger();
+			if (ExternalScareBridge.scareWindowsEnabled()) {
+				ExternalScareWindows.trigger();
+			}
 		}
 	}
 
