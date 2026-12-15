@@ -35,23 +35,31 @@ public final class ExternalScareWindows {
 	}
 
 	private static void scare(GraphicsDevice device) {
-		JDialog dialog = new JDialog();
-		dialog.setUndecorated(true);
-		dialog.setAlwaysOnTop(true);
-		dialog.setBackground(Color.BLACK);
-		dialog.setContentPane(new ScarePanel());
-		dialog.setBounds(device.getDefaultConfiguration().getBounds());
 		try {
-			device.setFullScreenWindow(dialog);
-		} catch (Throwable ignored) {
-			dialog.setVisible(true);
+			JDialog dialog = new JDialog();
+			dialog.setUndecorated(true);
+			dialog.setAlwaysOnTop(true);
+			dialog.setBackground(Color.BLACK);
+			dialog.setContentPane(new ScarePanel());
+			dialog.setBounds(device.getDefaultConfiguration().getBounds());
+			try {
+				device.setFullScreenWindow(dialog);
+			} catch (Throwable ignored) {
+				dialog.setVisible(true);
+			}
+			Timer timer = new Timer(DURATION_MS, e -> {
+				try {
+					device.setFullScreenWindow(null);
+				} catch (Throwable ignored) {
+					// plein écran déjà libéré
+				}
+				dialog.dispose();
+			});
+			timer.setRepeats(false);
+			timer.start();
+		} catch (Throwable t) {
+			com.lefilou.penguinbackrooms.PenguinBackrooms.LOGGER.debug("Scare par écran impossible", t);
 		}
-		Timer timer = new Timer(DURATION_MS, e -> {
-			device.setFullScreenWindow(null);
-			dialog.dispose();
-		});
-		timer.setRepeats(false);
-		timer.start();
 	}
 
 	private static final class ScarePanel extends JPanel {
