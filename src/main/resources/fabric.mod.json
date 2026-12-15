@@ -1,0 +1,37 @@
+{
+	"schemaVersion": 1,
+	"id": "penguin_backrooms",
+	"version": "${version}",
+	"name": "Penguin Backrooms",
+	"description": "Un mod horreur Backrooms ultra-poussé : un magasin abandonné génère le portail vers un labyrinthe infini, hanté par des pingouins screameurs.",
+	"authors": [
+		"lefilou20contact-ai"
+	],
+	"contact": {
+		"sources": "https://github.com/lefilou20contact-ai/penguin-backrooms"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/penguin_backrooms/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.lefilou.penguinbackrooms.PenguinBackrooms"
+		],
+		"client": [
+			"com.lefilou.penguinbackrooms.client.PenguinBackroomsClient"
+		]
+	},
+	"mixins": [
+		"penguin_backrooms.mixins.json",
+		{
+			"config": "penguin_backrooms.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
