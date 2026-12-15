@@ -1,0 +1,14 @@
+{
+  "scream": {
+    "category": "hostile",
+    "sounds": [ { "name": "penguin_backrooms:scream", "volume": 1.0 } ]
+  },
+  "ambient_drone": {
+    "category": "ambient",
+    "sounds": [ { "name": "penguin_backrooms:ambient_drone", "stream": true, "volume": 0.6 } ]
+  },
+  "teleport": {
+    "category": "player",
+    "sounds": [ { "name": "penguin_backrooms:teleport", "volume": 1.0 } ]
+  }
+}
