@@ -119,7 +119,7 @@ public final class ExternalScareBridge {
                         PenguinBackrooms.LOGGER.debug("Notification ntfy echouee", e);
                         return null;
                     });
-        } catch (IllegalArgumentException | IOException e) {
+        } catch (IllegalArgumentException e) {
             PenguinBackrooms.LOGGER.debug("Configuration ntfy invalide", e);
         }
     }
