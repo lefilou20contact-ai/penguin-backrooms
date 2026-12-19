@@ -86,8 +86,8 @@ potentiellement y publier ou s'y abonner.
 Le dépôt prépare trois livrables séparés :
 
 - **Fabric / Minecraft Java 26.3** : le mod complet en Java, compilé par le workflow `build`.
-- **Horizon 26.3** : un paquet de contenu `.hmod` distinct, construit dans `horizon/` par `Horizon content mod`. Cette première édition reprend les blocs, textures et objets décoratifs ; elle ne reprend pas encore la dimension, le magasin généré, l'IA du pingouin ni les événements Java.
-- **Android** : l'application compagnon est un projet séparé dans `android-companion/`, compilé en APK par `Android companion`. La première version sert à configurer et ouvrir un sujet ntfy ; elle ne possède pas encore de réception push intégrée.
+- **Horizon 26.3 (Rust/WASM)** : un paquet `.hmod` combinant le contenu décoratif et un hook Rust exécuté dans le bac à sable WebAssembly. Le magasin généré, la dimension, le modèle/IA du pingouin et les événements Fabric restent à porter séparément.
+- **Android** : l'application compagnon dans `android-companion/` est compilée en APK par `Android companion`. Elle propose une réception ntfy facultative par vérification périodique Android (pas instantanée).
 
 Les compilations se font sur GitHub Actions. Les fichiers générés sont disponibles dans les artefacts des workflows correspondants. Aucun de ces builds ne remplace un test réel dans le jeu ou sur téléphone.
 
