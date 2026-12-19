@@ -91,6 +91,16 @@ Le dépôt prépare trois livrables séparés :
 
 Les compilations se font sur GitHub Actions. Les fichiers générés sont disponibles dans les artefacts des workflows correspondants. Aucun de ces builds ne remplace un test réel dans le jeu ou sur téléphone.
 
+## Téléchargements
+
+Les trois builds sont indépendants et sont publiés dans les artefacts GitHub Actions :
+
+- **Fabric (.jar)** : [workflow de compilation Fabric](https://github.com/lefilou20contact-ai/penguin-backrooms/actions/workflows/build.yml).
+- **Android (.apk)** : [workflow de l'application compagnon](https://github.com/lefilou20contact-ai/penguin-backrooms/actions/workflows/android-companion.yml). L'APK actuel est une build debug.
+- **Horizon Rust/WASM (.hmod)** : [workflow de la version Horizon](https://github.com/lefilou20contact-ai/penguin-backrooms/actions/workflows/horizon.yml).
+
+Pour Android, télécharge l'artefact ZIP du workflow et extrais le fichier APK. Pour Horizon, place le fichier `.hmod` dans le dossier `horizon-mods/` de l'instance, puis active le mod dans l'écran Mods du launcher. La version Horizon utilise du WebAssembly sandboxé ; elle n'exécute pas le code Fabric Java.
+
 ## Structure du projet
 
 - `src/main/java` : initialisation, registres, entité, monde et intégrations.
