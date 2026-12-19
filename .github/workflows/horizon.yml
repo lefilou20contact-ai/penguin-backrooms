@@ -1,0 +1,35 @@
+name: Horizon content mod
+
+on:
+  push:
+    paths:
+      - "horizon/**"
+      - ".github/workflows/horizon.yml"
+  pull_request:
+    paths:
+      - "horizon/**"
+      - ".github/workflows/horizon.yml"
+  workflow_dispatch:
+
+jobs:
+  build-horizon:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+      - name: Install cargo-horizon-mod
+        run: cargo install --locked --git https://github.com/horizon-rust/horizon cargo-horizon-mod
+      - name: Build Horizon package
+        working-directory: horizon/penguin_backrooms
+        run: cargo horizon-mod build
+      - name: Validate Horizon package
+        working-directory: horizon/penguin_backrooms
+        run: cargo horizon-mod check target/horizon-mod/penguin_backrooms.hmod
+      - name: Upload Horizon package
+        uses: actions/upload-artifact@v7
+        with:
+          name: project-null-horizon-hmod
+          path: horizon/penguin_backrooms/target/horizon-mod/*.hmod
+          if-no-files-found: error
