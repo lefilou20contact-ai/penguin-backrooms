@@ -22,7 +22,8 @@ jobs:
       - name: Install cargo-horizon-mod
         run: cargo install --locked --git https://github.com/horizon-rust/horizon cargo-horizon-mod
       - name: Generate the Horizon WASM project
-        run: cargo horizon-mod new "$RUNNER_TEMP/penguin_backrooms" --template wasm --name "PROJECT: NULL - Backrooms"
+        run: |
+          cargo horizon-mod new "$RUNNER_TEMP/penguin_backrooms" --template wasm --name "PROJECT: NULL - Backrooms"
       - name: Add content and Rust hooks
         run: |
           cp -R horizon/penguin_backrooms/assets "$RUNNER_TEMP/penguin_backrooms/"
