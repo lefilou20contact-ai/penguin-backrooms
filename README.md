@@ -81,17 +81,15 @@ sur Android et iOS avec un client compatible.
 Ne partage pas publiquement l'URL de ton sujet : toute personne qui la connaît peut
 potentiellement y publier ou s'y abonner.
 
-## Compilation
+## Versions et compilation automatique
 
-La compilation est automatisée par GitHub Actions à chaque push et pull request.
-Le JAR est disponible dans les artefacts du workflow.
+Le dépôt prépare trois livrables séparés :
 
-Pour compiler localement :
+- **Fabric / Minecraft Java 26.3** : le mod complet en Java, compilé par le workflow `build`.
+- **Horizon 26.3** : un paquet de contenu `.hmod` distinct, construit dans `horizon/` par `Horizon content mod`. Cette première édition reprend les blocs, textures et objets décoratifs ; elle ne reprend pas encore la dimension, le magasin généré, l'IA du pingouin ni les événements Java.
+- **Android** : l'application compagnon est un projet séparé dans `android-companion/`, compilé en APK par `Android companion`. La première version sert à configurer et ouvrir un sujet ntfy ; elle ne possède pas encore de réception push intégrée.
 
-```bash
-./gradlew build
-./gradlew runClient
-```
+Les compilations se font sur GitHub Actions. Les fichiers générés sont disponibles dans les artefacts des workflows correspondants. Aucun de ces builds ne remplace un test réel dans le jeu ou sur téléphone.
 
 ## Structure du projet
 
