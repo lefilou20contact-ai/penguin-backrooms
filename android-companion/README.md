@@ -1,13 +1,14 @@
 # PROJECT: NULL Companion (Android)
 
-This is the first Android companion build. It stores one personal ntfy topic locally and opens it through Android's normal link handling.
+Android companion app for Minecraft mod events.
 
-## Current scope
+## Features in version 0.2.0
 - Android 8.0+ (API 26).
-- Local topic preference only.
-- Strict HTTPS allow-list: `ntfy.sh`, one simple topic path, no query, fragment or credentials.
-- No file browsing, no device control, no background monitoring.
-- The in-app push subscription is not implemented yet; this build is a setup companion, not a finished notification client.
+- Stores one personal ntfy.sh topic locally; only HTTPS on `ntfy.sh` and a simple topic name are accepted.
+- Optional notification polling with WorkManager. Android checks periodically (minimum interval 15 minutes; battery optimizations can delay it).
+- Notifications are opt-in and require the Android notification permission on Android 13+.
+- No file browsing, no device control, no screen overlays, and no background monitoring beyond the scheduled network check.
+- The first polling cycle initializes the last-seen message ID without replaying old notifications.
 
 ## Build
-The GitHub Actions workflow builds a debug APK automatically. No local Android Studio setup is required.
+GitHub Actions builds a debug APK automatically. No local Android Studio setup is required.
