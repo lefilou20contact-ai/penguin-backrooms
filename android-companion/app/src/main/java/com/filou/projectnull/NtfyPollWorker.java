@@ -38,8 +38,18 @@ public final class NtfyPollWorker extends Worker {
 
         SharedPreferences prefs = getApplicationContext()
                 .getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-        String lastId = prefs.getString("ntfy_last_id", "");
-        boolean initialized = prefs.getBoolean("ntfy_initialized", false);
+        String previousTopic = prefs.getString("ntfy_last_topic", "");
+        if (!topic.equals(previousTopic)) {
+            prefs.edit()
+                    .putString("ntfy_last_topic", topic)
+                    .remove("ntfy_last_id")
+                    .putBoolean("ntfy_initialized", false)
+                    .apply();
+        }
+        String lastId = topic.equals(previousTopic)
+                ? prefs.getString("ntfy_last_id", "") : "";
+        boolean initialized = topic.equals(previousTopic)
+                && prefs.getBoolean("ntfy_initialized", false);
 
         HttpURLConnection connection = null;
         try {
