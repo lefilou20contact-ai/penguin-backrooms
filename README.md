@@ -81,6 +81,59 @@ sur Android et iOS avec un client compatible.
 Ne partage pas publiquement l'URL de ton sujet : toute personne qui la connaît peut
 potentiellement y publier ou s'y abonner.
 
+## Version Horizon (playhorizon.dev)
+
+[Horizon](https://playhorizon.dev) est une réécriture de Minecraft 26.3 en Rust.
+**Horizon n'exécute pas les jars de mods Java** : le portage officiel des données
+d'un mod Fabric passe par un *content mod* Horizon (fichier `.hmod`, sans code).
+
+Le dossier `horizon/` contient cette version data-only, construite par le workflow
+`.github/workflows/horizon.yml` (artefact `penguin_backrooms.hmod`).
+
+### Ce que la version Horizon contient
+
+- Les **7 blocs** (moquette, papiers peints, dalle, néon lumineux, béton, passage),
+  avec leurs textures, modèles, noms, loot tables et tags d'outils.
+- Les **2 items** (ticket des Backrooms, œuf de pingouin) et la recette du ticket.
+- Comportements calqués sur un bloc vanilla proche (*template*) : dureté, lumière,
+  sons et résistance aux explosions.
+
+### Ce qu'elle ne contient pas (et pourquoi)
+
+Horizon ne peut pas exécuter le code Java du mod, donc :
+
+- **Pas de pingouin screameur** (entité + IA) ni d'œuf fonctionnel.
+- **Pas de téléportation** : le « Passage des Backrooms » devient un bloc noir
+  incassable décoratif, le ticket un item simple.
+- **Pas de dimension `level_0`, ni de labyrinthe ou de magasin générés** : ils
+  sont produits par du code Java (`MallFeature`, `BackroomsMazeFeature`).
+- **Pas de scares** (fenêtres secondaires, notifications ntfy, dossier de config).
+- Les **sons personnalisés** sont absents (seuls des sons vanilla peuvent être
+  référencés par un content mod).
+
+Un portage complet demanderait un *native mod* Horizon (Rust, compilé par le
+lanceur, épinglé à une build précise du jeu) : chantier distinct, non commencé.
+
+### Installation dans Horizon
+
+1. Récupère `penguin_backrooms.hmod` (artefact GitHub Actions, ou
+   `cargo horizon-mod build` dans `horizon/`).
+2. Dépose-le dans le dossier de jeu d'Horizon : `horizon-mods/`.
+3. Ajoute `mod.penguin_backrooms:true` à `horizon-mods.txt` (à côté de
+   `options.txt`), puis relance le jeu — ou installe-le via la page **Mods**
+   du lanceur.
+
+Pour tester en développement : `--dev-mod "/chemin/vers/horizon"` dans les
+arguments de jeu du lanceur.
+
+### À vérifier en jeu (Horizon)
+
+- Les tags d'outils utilisent `data/minecraft/tags/block/mineable/`, tel que
+  documenté par la page *Content mods* d'Horizon (api 0.2) ; le chargement réel
+  de ce chemin doit être confirmé sur une installation Horizon récente.
+- Rendu des modèles/textures et loot tables : mêmes formats que les packs
+  vanilla 26.3, mais non testés dans Horizon depuis ce dépôt.
+
 ## Compilation
 
 La compilation est automatisée par GitHub Actions à chaque push et pull request.
@@ -99,7 +152,9 @@ Pour compiler localement :
 - `src/client/java` : rendu du pingouin et effets client.
 - `src/main/resources/assets` : textures, modèles, sons et langues.
 - `src/main/resources/data` : dimension, biome et données de génération.
-- `.github/workflows/build.yml` : compilation continue.
+- `horizon/` : version Horizon (content mod `.hmod`, data-only).
+- `.github/workflows/build.yml` : compilation continue Fabric.
+- `.github/workflows/horizon.yml` : construction continue du `.hmod` Horizon.
 
 ## Version ciblée
 

@@ -1,0 +1,19 @@
+{
+  "itemGroup.penguin_backrooms": "Penguin Backrooms",
+  "block.penguin_backrooms.moquette_humide": "Damp Backrooms Carpet",
+  "block.penguin_backrooms.papier_peint": "Backrooms Wallpaper",
+  "block.penguin_backrooms.papier_peint_sombre": "Sullied Backrooms Wallpaper",
+  "block.penguin_backrooms.dalle_plafond": "Backrooms Ceiling Tile",
+  "block.penguin_backrooms.luminaire": "Flickering Neon Light",
+  "block.penguin_backrooms.beton_magasin": "Mall Concrete",
+  "block.penguin_backrooms.portail_backrooms": "Backrooms Passage",
+  "item.penguin_backrooms.ticket_backrooms": "Backrooms Ticket",
+  "item.penguin_backrooms.oeuf_pingouin": "Cursed Penguin Egg",
+  "entity.penguin_backrooms.screamer_penguin": "Screamer Penguin",
+  "message.penguin_backrooms.enter": "You feel watched...",
+  "message.penguin_backrooms.exit": "You barely made it out.",
+  "whisper.penguin_backrooms.1": "You hear tiny footsteps behind you...",
+  "whisper.penguin_backrooms.2": "The hum gets louder...",
+  "whisper.penguin_backrooms.3": "Something is waddling in the dark...",
+  "whisper.penguin_backrooms.4": "Don't look at the ceiling."
+}
