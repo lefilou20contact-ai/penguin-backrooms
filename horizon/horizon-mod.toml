@@ -1,0 +1,8 @@
+id = "penguin_backrooms"
+name = "Penguin Backrooms"
+version = "0.1.0"
+description = "Portage Horizon des blocs, items et textures de Penguin Backrooms. Le portail et le ticket ne teleportent pas ici : Horizon n'execute pas le code Java du mod Fabric."
+authors = ["lefilou20contact-ai"]
+api = "0.2"
+side = "both"
+capabilities = ["registries"]

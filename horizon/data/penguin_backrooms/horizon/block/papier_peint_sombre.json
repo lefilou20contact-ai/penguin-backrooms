@@ -1,0 +1,4 @@
+{
+  "template": "minecraft:spruce_planks",
+  "properties": { "hardness": 1.0 }
+}

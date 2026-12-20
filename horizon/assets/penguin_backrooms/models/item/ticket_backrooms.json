@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "penguin_backrooms:item/ticket_backrooms"
+  }
+}

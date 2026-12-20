@@ -1,0 +1,49 @@
+# Build the Horizon (playhorizon.dev) content mod: horizon/penguin_backrooms.hmod.
+# The Fabric build stays in build.yml; this one only packages the data-only
+# Horizon version. cargo horizon-mod builds from source, so the first run takes
+# a few minutes and later runs reuse the cargo caches below.
+
+name: horizon-mod
+
+on:
+  push:
+    paths: ['horizon/**', '.github/workflows/horizon.yml']
+  pull_request:
+    paths: ['horizon/**', '.github/workflows/horizon.yml']
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+
+      - name: setup rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: cache cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            horizon/target
+          key: ${{ runner.os }}-cargo-horizon-mod-${{ hashFiles('horizon/**') }}
+          restore-keys: ${{ runner.os }}-cargo-horizon-mod-
+
+      - name: install cargo horizon-mod
+        run: cargo install --locked --git https://github.com/horizon-rust/horizon cargo-horizon-mod
+
+      - name: build hmod
+        working-directory: horizon
+        run: cargo horizon-mod build
+
+      - name: check hmod
+        working-directory: horizon
+        run: cargo horizon-mod check target/horizon-mod/penguin_backrooms.hmod
+
+      - name: capture build artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: penguin_backrooms.hmod
+          path: horizon/target/horizon-mod/penguin_backrooms.hmod

@@ -1,0 +1,4 @@
+{
+  "template": "minecraft:oak_planks",
+  "properties": { "hardness": 1.0 }
+}

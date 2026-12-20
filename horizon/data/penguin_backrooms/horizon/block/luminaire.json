@@ -1,0 +1,4 @@
+{
+  "template": "minecraft:glowstone",
+  "properties": { "hardness": 0.3, "light": 15 }
+}
