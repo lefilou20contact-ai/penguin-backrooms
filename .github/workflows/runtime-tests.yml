@@ -42,7 +42,7 @@ jobs:
           mc: "26.3"
           modloader: fabric
           java: "25"
-          fabric-api: "0.169.4+26.3"
+          fabric-api: "0.169.4"
 
   android-emulator:
     name: Install and launch Android companion
