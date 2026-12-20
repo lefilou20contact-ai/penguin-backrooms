@@ -107,13 +107,13 @@ jobs:
               expected = manifest["wasm"]["sha512"]
               actual = hashlib.sha512(wasm).hexdigest()
               assert actual == expected, "WASM SHA-512 does not match manifest"
-              assert wasm[:4] == b"\\x00asm", "Invalid WebAssembly magic"
+              assert wasm[:4] == bytes.fromhex("0061736d"), "Invalid WebAssembly magic"
               json_files = [n for n in names if n.endswith(".json")]
               for name in json_files:
                   json.loads(z.read(name))
               png_files = [n for n in names if n.endswith(".png")]
               for name in png_files:
-                  assert z.read(name).startswith(b"\\x89PNG\\r\\n\\x1a\\n"), f"Invalid PNG: {name}"
+                  assert z.read(name).startswith(bytes.fromhex("89504e470d0a1a0a")), f"Invalid PNG: {name}"
               assert manifest["id"] == "penguin_backrooms"
               assert manifest["api"] == "0.2"
               print(f"PASS: {len(names)} files, {len(json_files)} JSON, {len(png_files)} PNG")
